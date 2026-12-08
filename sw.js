@@ -10,6 +10,7 @@ self.addEventListener("fetch",e=>{
   const r=e.request;
   if(r.method!=="GET"||new URL(r.url).origin!==self.location.origin) return;
   if(r.headers.has("range")||/\.mp4$/i.test(new URL(r.url).pathname)) return;
+  if(/\/lk\/u\//.test(new URL(r.url).pathname)) return;
   e.respondWith(fetch(r).then(res=>{
     if(res.ok){ const copy=res.clone(); e.waitUntil(caches.open(CACHE).then(c=>c.put(r,copy)).catch(()=>{})); }
     return res;
